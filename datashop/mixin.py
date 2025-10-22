@@ -222,6 +222,11 @@ class AutoCapInitParamsMixin(metaclass=_MetaCaptureInitParams):
 
     def duplicate(self) -> Self:
         return self.get_obj_init_dict()()
+    
+    def __deepcopy__(self, memo):
+        if isinstance(self, LoggerMixin):
+            self.logger.info(f'calling {type(self)} __deepcopy__')
+        return self.duplicate()
 
     def __repr__(self):
         d = self.get_obj_init_dict()
